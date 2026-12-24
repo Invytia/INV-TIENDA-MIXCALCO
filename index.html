@@ -1717,7 +1717,7 @@ document.addEventListener('alpine:init', () => {
       const irInv = (f) => () => { this.busqueda = ''; this.categoriaSel = ''; this.provSel = ''; this.soloBajo = f === 'bajo'; this.sinPrecio = f === 'precio'; this.tab = 'inventario'; };
       return [
         { t: 'Piezas en inventario', v: piezas.toLocaleString('es-MX'), ic: 'layers', c: 'lav' },
-        { t: 'Valor a menudeo', v: this.money(valor), ic: 'tag', c: 'blush' },
+        { t: 'Valor a menudeo', v: this.admin ? this.money(valor) : '$ ••••', ic: 'tag', c: 'blush' },
         { t: 'Stock bajo', v: bajo, ic: 'bell', c: 'butter', a: irInv('bajo') },
         { t: 'Sin precio', v: sinp, ic: 'dollar', c: 'sage', a: irInv('precio') },
         { t: 'Agotadas', v: agotadas, ic: 'ban', c: 'rose' }
